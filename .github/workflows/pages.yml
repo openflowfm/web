@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-node@v7.0.0
         with:
           node-version: '22'
-      - name: Build xlive[flow] into dist/xlive
+      - name: Build xlive[flow] into dist/xlive/app
         run: scripts/xlive.sh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -42,7 +42,7 @@ jobs:
       - uses: actions/setup-node@v7.0.0
         with:
           node-version: '22'
-      - name: Build xlive[flow] into dist/xlive
+      - name: Build xlive[flow] into dist/xlive/app
         run: scripts/xlive.sh
         env:
           GH_TOKEN: ${{ github.token }}

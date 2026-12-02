@@ -1,0 +1,47 @@
+{
+  "about": "The open[flow] apps people can get today. Pages and apps read this file to link to the others (More from open[flow]); add an app here when it has a page or a download. image is relative to this file.",
+  "home": "https://openflow.fm/",
+  "apps": [
+    {
+      "id": "visual",
+      "name": "visual",
+      "line": "MilkDrop rebuilt for the GPU and the stage",
+      "colour": "#c8ff3e",
+      "page": "https://github.com/openflowfm/visuals",
+      "repo": "openflowfm/visuals",
+      "downloads": [
+        {
+          "label": "Mac build (Apple Silicon)",
+          "os": "mac",
+          "url": "https://github.com/openflowfm/visuals/releases/download/latest/visual-flow-latest_aarch64.dmg",
+          "note": "Signed and notarised, built from main"
+        }
+      ],
+      "image": "assets/video/visual-flow-still.jpg"
+    },
+    {
+      "id": "xlive",
+      "name": "xlive",
+      "line": "WING X-Live recordings to DAW stems",
+      "colour": "#7c9cff",
+      "page": "https://openflow.fm/xlive/",
+      "repo": "openflowfm/xlive",
+      "release": "openflowfm/xlive",
+      "downloads": [
+        {
+          "label": "Mac",
+          "os": "mac",
+          "asset": "\\.dmg$"
+        },
+        {
+          "label": "Windows",
+          "os": "windows",
+          "asset": "setup\\.exe$",
+          "note": "Not signed yet: Windows may warn the first time"
+        }
+      ],
+      "image": "assets/xlive/xlive-flow-demo.jpg",
+      "app": "https://openflow.fm/xlive/app/"
+    }
+  ]
+}

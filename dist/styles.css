@@ -38,3 +38,8 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;
 @media(max-width:1200px){.apps{grid-template-columns:1fr 1fr}}@media(max-width:960px){.hero-film{max-width:100%}}
 @media(max-width:700px){.page{padding:0 20px}:root{--head:64px}.masthead nav a:not(.pill){display:none}.chip{font-size:.8125rem;padding:0 .8rem}h1{font-size:clamp(2.8rem,13vw,3.6rem)}.hero-film{margin-top:24px}.teaser-video{border-radius:14px}.suite{padding-top:64px}.apps{grid-template-columns:1fr}footer{flex-direction:column;align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.app,.pill,.soon figure::after{transition:none}}
+/* A product page: the visual[flow] layout, with the live app in a large window where the film is. */
+.product{overflow-x:clip}
+.hero-app{width:min(1600px,calc(100vw - 64px));margin-top:30px}.app-window{display:block;width:100%;height:clamp(520px,calc(100svh - var(--head) - 120px),980px);border:0;border-radius:20px;background:#111;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 120px -30px rgba(150,80,255,.35)}.hero-app figcaption{margin-top:.8rem;font-size:.875rem;color:var(--muted)}.hero-app figcaption a{white-space:nowrap;color:var(--ink);text-decoration:none;margin-left:.6rem}.hero-app figcaption a:hover{text-decoration:underline}
+.apps.family{grid-template-columns:repeat(auto-fit,minmax(260px,360px));justify-content:center}
+@media(max-width:700px){.hero-app{width:100%}.app-window{height:78svh;border-radius:14px}}

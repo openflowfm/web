@@ -1,5 +1,5 @@
 .DS_Store
 .sites-runtime/
 node_modules/
-dist/xlive/
+dist/xlive/app/
 .xlive/
