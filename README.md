@@ -20,6 +20,8 @@ It listens on `PORT` when set (a launcher such as `.claude/launch.json` with `au
 - `dist/assets/fonts/` holds Inter Tight (400, 500, 600), Latin woff2 from Fontsource (~70 KB), with its SIL Open Font Licence text.
 - `dist/assets/homepage-concept.png` is the supplied concept used for labelled product preview panels.
 - `dist/assets/video/` holds the visual[flow] teaser as served on the page: 1080p (~15 MB) and a 720×1280 vertical cut (~12 MB), two-pass H.264 with `+faststart`, a poster frame, and `visual-flow-still.jpg` (a frame from the drop) for the visual[flow] card.
+- `dist/assets/xlive/xlive-flow-demo.jpg` is a real screenshot of xlive[flow]'s demo session, for its card.
+- `dist/xlive/` is not in the repo: `scripts/xlive.sh` builds xlive[flow]'s web app there (see Deployment).
 - `media/` holds the 1080p masters of the teaser (landscape and 1080×1920 vertical), in Git LFS. They aren't deployed.
 
 ```sh
@@ -31,6 +33,14 @@ The check validates local asset references, section links, unique IDs and basic 
 ## Deployment
 
 GitHub Pages publishes `dist/` through `.github/workflows/pages.yml`. Pull requests run checks; pushes to `main` run checks and deploy. Pages must use **GitHub Actions** as its publishing source. No build dependencies or secrets are required; deployment uses GitHub's scoped workflow token.
+
+xlive[flow] runs at https://openflow.fm/xlive/: the page is the app itself, usable in place,
+with its own Get the App button. Both jobs run `scripts/xlive.sh` first, which clones
+[openflowfm/xlive](https://github.com/openflowfm/xlive) at its latest published release
+(main until there is one; `XLIVE_REF` overrides it), builds it with npm and copies its
+`dist/` to `dist/xlive/`. Publishing an xlive release re-deploys this site through a
+`repository_dispatch` of type `xlive-release` (or run the workflow by hand). To preview it
+locally, run `scripts/xlive.sh` once, then `npm run dev`.
 
 URL: https://openflow.fm/ (the custom domain, set in the repo's Pages settings; with an
 Actions-published site there is no `CNAME` file). https://openflowfm.github.io/web/
@@ -53,9 +63,9 @@ on in the repo's Pages settings.
 
 ## Content and design
 
-Capabilities come from each app's own repository, and each app card links there: [openflowfm/set](https://github.com/openflowfm/set), [openflowfm/visuals](https://github.com/openflowfm/visuals) and [openflowfm/mix](https://github.com/openflowfm/mix). The About section links to the visual[flow] engine notes. visual[flow] is marked "Source on GitHub" because its source is public and builds, and its button reads "Explore the Source"; set[flow] and mix[flow] are marked "Coming Soon". The site makes no release or download claims beyond that.
+Capabilities come from each app's own repository, and each app card links there: [openflowfm/set](https://github.com/openflowfm/set), [openflowfm/visuals](https://github.com/openflowfm/visuals) and [openflowfm/mix](https://github.com/openflowfm/mix). xlive[flow] is marked "Runs in Your Browser" and links to the app at `./xlive/`; its card image is a real screenshot of the demo session, not a concept. The About section links to the visual[flow] engine notes. visual[flow] is marked "Source on GitHub" because its source is public and builds, and its button reads "Explore the Source"; set[flow] and mix[flow] are marked "Coming Soon". The site makes no release or download claims beyond that.
 
-The copy tells one story, the "Second Life" voice: the visualizer that lit up 2001, rebuilt 25 years later for the stage. The first screen leads with what's out, centred: a status chip, visual[flow] as the headline, the pitch, a white "Explore the Source" pill and a dark "Meet the Suite" pill, and the teaser below, playing muted (started from script, and not at all for visitors who ask for reduced motion). The teaser is sized to the viewport's height, so the whole film is in view without scrolling at 1080p (1920×930 inside the browser: 871×490, caption ending 906 px down). On short desktop screens (under 820 px tall) the copy moves beside the film instead, so a 1366×680 laptop gets 768×432 rather than a strip; on phones the film follows the copy, full width. The suite row below, "The Whole Flow", shows the three apps as borderless panels, image first, each with its channel colour as its status dot; the two to come fade their concept preview at the bottom, lifting on hover.
+The copy tells one story, the "Second Life" voice: the visualizer that lit up 2001, rebuilt 25 years later for the stage. The first screen leads with what's out, centred: a status chip, visual[flow] as the headline, the pitch, a white "Explore the Source" pill and a dark "Meet the Suite" pill, and the teaser below, playing muted (started from script, and not at all for visitors who ask for reduced motion). The teaser is sized to the viewport's height, so the whole film is in view without scrolling at 1080p (1920×930 inside the browser: 871×490, caption ending 906 px down). On short desktop screens (under 820 px tall) the copy moves beside the film instead, so a 1366×680 laptop gets 768×432 rather than a strip; on phones the film follows the copy, full width. The suite row below, "The Whole Flow", shows the four apps as borderless panels, image first, each with its channel colour as its status dot; the two to come fade their concept preview at the bottom, lifting on hover.
 
 The "Quiet" design follows the restraint of dark product landing pages such as Lovable's Paymark template (one neutral face at weight 500, white pills, colour from imagery and light) after the lime "Signal" design still read as AI; the copy came from a copy review that picked the heritage story. Product panels use CSS viewports into the supplied concept image, with visible Concept preview labels; they are not actual app screenshots. Research included [Siteinspire](https://www.siteinspire.com/), [teenage engineering](https://teenage.engineering/products) and [Smörgåsbord](https://smorgasbord.studio/). Their product focus and quiet navigation informed the direction; no layouts or assets were copied.
 
