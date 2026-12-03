@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7.0.0
         with:
-          node-version: '22'
+          node-version: '26'
       - name: Build xlive[flow] into dist/xlive/app
         run: scripts/xlive.sh
         env:
@@ -41,7 +41,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7.0.0
         with:
-          node-version: '22'
+          node-version: '26'
       - name: Build xlive[flow] into dist/xlive/app
         run: scripts/xlive.sh
         env:
